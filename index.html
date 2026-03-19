@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The DNA of Every Deal — Superhuman SE</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Superhuman brand palette */
+      --heart:          #421d24;
+      --heart-deep:     #2d1218;
+      --heart-mid:      #6b3040;
+      --heart-subtle:   #9A5F6F;
+      --mysteria:       #d4c7ff;
+      --mysteria-mid:   #9B85E8;
+      --mysteria-deep:  #5B42A6;
+      --mysteria-pale:  #EDE8FF;
+      --mysteria-tone:  #B8A8F0;
+      --cloud:          #fcfaf7;
+      --cloud-dark:     #f0ece6;
+      --cloud-border:   #e8e2da;
+      --white:          #FFFFFF;
+      --text-dark:      #1a1a1a;
+      --text-mid:       #3d3d3d;
+      --muted:          #6b6b6b;
+      --border:         #e8e2da;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      font-family: 'STIX Two Text', Georgia, serif;
+      background: var(--cloud);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ─────────────────────────────────────────────────────────── */
+    .header {
+      background: var(--heart);
+      padding: 56px 64px 52px;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: var(--heart-mid);
+      opacity: 0.35;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: 180px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: var(--mysteria-deep);
+      opacity: 0.12;
+    }
+    .header-left-bar {
+      position: absolute;
+      left: 0; top: 0;
+      width: 5px; height: 100%;
+      background: var(--mysteria);
+    }
+    .header-eyebrow {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: var(--mysteria-tone);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      position: relative;
+    }
+    .header-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 800;
+      line-height: 1.06;
+      color: var(--white);
+      position: relative;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+    .header-title span {
+      color: var(--mysteria);
+    }
+    .header-rule {
+      width: 300px;
+      height: 1.5px;
+      background: var(--mysteria-deep);
+      margin: 22px 0;
+      position: relative;
+      opacity: 0.6;
+    }
+    .header-poem {
+      font-family: 'STIX Two Text', Georgia, serif;
+      font-style: italic;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--mysteria-tone);
+      max-width: 660px;
+      position: relative;
+    }
+
+    /* ── MAIN CONTENT ───────────────────────────────────────────────────── */
+    .main {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 52px 40px 68px;
+    }
+
+    .section-label {
+      font-family: 'Manrope', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: var(--heart-subtle);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(20px, 2.8vw, 28px);
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 5px;
+      letter-spacing: -0.01em;
+    }
+    .section-subtitle {
+      font-family: 'STIX Two Text', Georgia, serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    /* ── DNA MATRIX ─────────────────────────────────────────────────────── */
+    .matrix-section {
+      margin-bottom: 56px;
+    }
+    .matrix-wrap {
+      background: var(--heart);
+      border-radius: 10px;
+      padding: 32px 36px 28px;
+      overflow: hidden;
+      position: relative;
+    }
+    .matrix-wrap::before {
+      content: '';
+      position: absolute;
+      bottom: -80px; right: -80px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: var(--heart-mid);
+      opacity: 0.3;
+    }
+    .matrix-wrap .section-label { color: var(--mysteria-tone); }
+    .matrix-wrap .section-title { color: var(--white); margin-bottom: 4px; }
+    .matrix-wrap .section-subtitle { color: var(--mysteria-tone); margin-bottom: 22px; }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: 116px repeat(4, 1fr);
+      gap: 3px;
+      position: relative;
+      z-index: 1;
+    }
+    .matrix-corner {
+      background: var(--heart-deep);
+      border-radius: 4px 0 0 0;
+    }
+    .matrix-col-header {
+      background: var(--heart-mid);
+      border-top: 2px solid var(--mysteria-deep);
+      border-radius: 3px 3px 0 0;
+      padding: 11px 8px;
+      text-align: center;
+    }
+    .matrix-col-header strong {
+      display: block;
+      font-family: 'Manrope', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+    .matrix-col-header span {
+      font-family: 'STIX Two Text', sans-serif;
+      font-size: 9px;
+      color: var(--mysteria-tone);
+      display: block;
+      margin-top: 3px;
+    }
+    .matrix-row-label {
+      background: var(--heart-deep);
+      padding: 14px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-left: 2px solid var(--mysteria-deep);
+    }
+    .matrix-row-label strong {
+      font-family: 'Manrope', sans-serif;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--mysteria);
+      text-transform: uppercase;
+      display: block;
+    }
+    .matrix-row-label span {
+      font-family: 'STIX Two Text', sans-serif;
+      font-size: 8.5px;
+      color: var(--mysteria-tone);
+      margin-top: 3px;
+      display: block;
+    }
+    .matrix-cell {
+      background: #3a1820;
+      position: relative;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .matrix-cell:nth-child(even) {
+      background: #3f1c24;
+    }
+    .matrix-cell::after {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--mysteria-deep);
+      opacity: 0.55;
+    }
+    .matrix-tagline {
+      margin-top: 16px;
+      text-align: center;
+      font-family: 'STIX Two Text', Georgia, serif;
+      font-style: italic;
+      font-size: 13px;
+      color: var(--mysteria-tone);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── THROUGH LINE ───────────────────────────────────────────────────── */
+    .through-section {
+      margin-bottom: 56px;
+    }
+    .stages-row {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      position: relative;
+    }
+    .stage-card {
+      flex: 1;
+      background: var(--white);
+      border: 1px solid var(--cloud-border);
+      padding: 20px 14px 18px;
+      text-align: center;
+      position: relative;
+      transition: transform 0.15s ease;
+    }
+    .stage-card:first-child {
+      background: var(--heart);
+      border-color: var(--heart);
+      border-radius: 8px 0 0 8px;
+    }
+    .stage-card:last-child {
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* Arrow between cards */
+    .stage-card:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+      border-left: 10px solid var(--mysteria-deep);
+      z-index: 10;
+    }
+    .stage-num {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--mysteria-pale);
+      border: 1.5px solid var(--mysteria-mid);
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--mysteria-deep);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 10px;
+    }
+    .stage-card:first-child .stage-num {
+      background: var(--mysteria);
+      color: var(--heart-deep);
+      border-color: var(--mysteria);
+    }
+    .stage-name {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .stage-card:first-child .stage-name { color: var(--white); }
+    .stage-verb {
+      font-family: 'STIX Two Text', Georgia, serif;
+      font-style: italic;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .stage-card:first-child .stage-verb { color: var(--mysteria-tone); }
+
+    .stages-note {
+      margin-top: 14px;
+      background: var(--cloud-dark);
+      border: 1px solid var(--cloud-border);
+      border-radius: 8px;
+      padding: 12px 20px;
+      text-align: center;
+      font-family: 'STIX Two Text', Georgia, serif;
+      font-style: italic;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── AE BENEFITS ────────────────────────────────────────────────────── */
+    .benefits-section {
+      margin-bottom: 48px;
+    }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .benefit-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 26px 22px;
+      position: relative;
+      box-shadow: 0 2px 14px rgba(66, 29, 36, 0.07);
+    }
+    .benefit-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--heart);
+      border-radius: 10px 10px 0 0;
+    }
+    .benefit-num {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--mysteria-pale);
+      border: 1.5px solid var(--mysteria-mid);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--mysteria-deep);
+      margin-bottom: 14px;
+    }
+    .benefit-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--heart-subtle);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .benefit-headline {
+      font-family: 'STIX Two Text', Georgia, serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--text-dark);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .benefit-rule {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 12px;
+    }
+    .benefit-point {
+      font-family: 'STIX Two Text', Georgia, serif;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      padding: 5px 0;
+      display: flex;
+      gap: 9px;
+    }
+    .benefit-point::before {
+      content: '→';
+      color: var(--heart-subtle);
+      flex-shrink: 0;
+      font-weight: 600;
+      font-family: 'Manrope', sans-serif;
+    }
+
+    /* ── CLOSING ────────────────────────────────────────────────────────── */
+    .closing {
+      background: var(--heart);
+      border-radius: 10px;
+      padding: 48px 52px;
+      position: relative;
+      overflow: hidden;
+    }
+    .closing::before {
+      content: '';
+      position: absolute;
+      bottom: -90px; left: -90px;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      background: var(--heart-mid);
+      opacity: 0.3;
+    }
+    .closing::after {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: var(--mysteria-deep);
+      opacity: 0.12;
+    }
+    .closing-right-bar {
+      position: absolute;
+      right: 0; top: 0;
+      width: 5px; height: 100%;
+      background: var(--mysteria);
+    }
+    .closing-lines {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 26px;
+    }
+    .closing-line {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(22px, 3.5vw, 38px);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+    }
+    .closing-line.white   { color: var(--white); }
+    .closing-line.mid     { color: var(--mysteria); }
+    .closing-line.faint   { color: var(--mysteria-tone); }
+    .closing-rule {
+      width: 260px;
+      height: 1.5px;
+      background: var(--mysteria-deep);
+      margin: 24px 0;
+      position: relative;
+      z-index: 1;
+      opacity: 0.6;
+    }
+    .closing-asks {
+      position: relative;
+      z-index: 1;
+    }
+    .closing-ask {
+      font-family: 'STIX Two Text', Georgia, serif;
+      font-size: 14px;
+      color: var(--mysteria-tone);
+      padding: 8px 0;
+      display: flex;
+      gap: 12px;
+      line-height: 1.45;
+    }
+    .closing-ask::before {
+      content: '→';
+      color: var(--mysteria-deep);
+      font-weight: 700;
+      flex-shrink: 0;
+      font-family: 'Manrope', sans-serif;
+    }
+    .closing-footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(212, 199, 255, 0.15);
+      font-family: 'STIX Two Text', Georgia, serif;
+      font-style: italic;
+      font-size: 12px;
+      color: var(--heart-subtle);
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────────────────────── */
+    .page-footer {
+      text-align: center;
+      padding: 22px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 768px) {
+      .header { padding: 36px 24px 34px; }
+      .main { padding: 36px 20px 44px; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .stages-row { flex-direction: column; gap: 4px; }
+      .stage-card:first-child { border-radius: 8px 8px 0 0; }
+      .stage-card:last-child { border-radius: 0 0 8px 8px; }
+      .stage-card:not(:last-child)::after { display: none; }
+      .closing { padding: 34px 26px; }
+      .matrix-grid { grid-template-columns: 80px repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left-bar"></div>
+    <p class="header-eyebrow">Superhuman SE &nbsp;·&nbsp; Sales Alignment &nbsp;·&nbsp; 2026</p>
+    <h1 class="header-title">The DNA<br>of <span>Every Deal</span></h1>
+    <div class="header-rule"></div>
+    <p class="header-poem">
+      We will all be leaders — leading teams of agents.<br>
+      It is time to deliver bespoke engagements, at scale, that drive greater impact.<br>
+      The SE team is putting into practice what it means to reflect what is uniquely human.
+    </p>
+  </header>
+
+  <main class="main">
+
+    <!-- DNA MATRIX -->
+    <section class="matrix-section">
+      <div class="matrix-wrap">
+        <p class="section-label">The Foundation</p>
+        <h2 class="section-title">Building Client DNA</h2>
+        <p class="section-subtitle">Two axes. Every discovery. Every time.</p>
+
+        <div class="matrix-grid">
+          <!-- Corner -->
+          <div class="matrix-corner"></div>
+          <!-- Column headers -->
+          <div class="matrix-col-header"><strong>Context</strong><span>Platforms &amp; Data</span></div>
+          <div class="matrix-col-header"><strong>Orchestration</strong><span>Workflows &amp; Processes</span></div>
+          <div class="matrix-col-header"><strong>Governance</strong><span>Brand &amp; Compliance</span></div>
+          <div class="matrix-col-header"><strong>Output</strong><span>Channels &amp; Formats</span></div>
+
+          <!-- Row 1: Adoption -->
+          <div class="matrix-row-label"><strong>Adoption</strong><span>Who + How Often</span></div>
+          <div class="matrix-cell"></div>
+          <div class="matrix-cell"></div>
+          <div class="matrix-cell"></div>
+          <div class="matrix-cell"></div>
+
+          <!-- Row 2: Awareness -->
+          <div class="matrix-row-label"><strong>Awareness</strong><span>What They Know</span></div>
+          <div class="matrix-cell"></div>
+          <div class="matrix-cell"></div>
+          <div class="matrix-cell"></div>
+          <div class="matrix-cell"></div>
+
+          <!-- Row 3: Proficiency -->
+          <div class="matrix-row-label"><strong>Proficiency</strong><span>Depth of Use</span></div>
+          <div class="matrix-cell"></div>
+          <div class="matrix-cell"></div>
+          <div class="matrix-cell"></div>
+          <div class="matrix-cell"></div>
+        </div>
+
+        <p class="matrix-tagline">
+          The framework never changes.&nbsp;&nbsp;·&nbsp;&nbsp;The answers — and everything built from them — always do.
+        </p>
+      </div>
+    </section>
+
+    <!-- THROUGH LINE -->
+    <section class="through-section">
+      <p class="section-label">The Through Line</p>
+      <h2 class="section-title">One through line. Six stages. One client story.</h2>
+      <p class="section-subtitle">DNA built in Discovery flows through every stage — each one adds to it and draws from it.</p>
+
+      <div class="stages-row">
+        <div class="stage-card">
+          <div class="stage-num">01</div>
+          <div class="stage-name">Discovery</div>
+          <div class="stage-verb">Build<br>the DNA</div>
+        </div>
+        <div class="stage-card">
+          <div class="stage-num">02</div>
+          <div class="stage-name">Demo</div>
+          <div class="stage-verb">Reflect<br>the DNA</div>
+        </div>
+        <div class="stage-card">
+          <div class="stage-num">03</div>
+          <div class="stage-name">POC</div>
+          <div class="stage-verb">Prove<br>the DNA</div>
+        </div>
+        <div class="stage-card">
+          <div class="stage-num">04</div>
+          <div class="stage-name">Readout</div>
+          <div class="stage-verb">Tell<br>the story</div>
+        </div>
+        <div class="stage-card">
+          <div class="stage-num">05</div>
+          <div class="stage-name">Business Case</div>
+          <div class="stage-verb">Quantify<br>the value</div>
+        </div>
+        <div class="stage-card">
+          <div class="stage-num">06</div>
+          <div class="stage-name">Delivery</div>
+          <div class="stage-verb">Deliver<br>on it</div>
+        </div>
+      </div>
+
+      <div class="stages-note">
+        The DNA you build in Discovery flows through every stage — each one adds to it and draws from it.
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="benefits-section">
+      <p class="section-label">For AEs and Their Leaders</p>
+      <h2 class="section-title">What changes — for you, and for your clients.</h2>
+      <p class="section-subtitle">You do the discovery. We build the DNA. Everything else follows.</p>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-num">01</div>
+          <div class="benefit-title">Speed</div>
+          <div class="benefit-headline">Context doesn't get re-explained at every stage</div>
+          <div class="benefit-rule"></div>
+          <div class="benefit-point">Discovery insights automatically shape demo narratives</div>
+          <div class="benefit-point">POC criteria derived from what the client said they care about</div>
+          <div class="benefit-point">No starting over — each stage inherits the last</div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-num">02</div>
+          <div class="benefit-title">Relevance</div>
+          <div class="benefit-headline">Every output speaks directly to this client</div>
+          <div class="benefit-rule"></div>
+          <div class="benefit-point">Demos built around specific pain, not generic use cases</div>
+          <div class="benefit-point">Readouts tell the story they asked to hear in month one</div>
+          <div class="benefit-point">Business cases grounded in their actual workflows and goals</div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-num">03</div>
+          <div class="benefit-title">Continuity</div>
+          <div class="benefit-headline">The story carries forward — all the way to delivery</div>
+          <div class="benefit-rule"></div>
+          <div class="benefit-point">Delivery inherits a complete picture of who the client is</div>
+          <div class="benefit-point">Governance decisions made in discovery reach configuration</div>
+          <div class="benefit-point">The engagement feels like one conversation, not six</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <div class="closing">
+      <div class="closing-right-bar"></div>
+      <div class="closing-lines">
+        <div class="closing-line white">You bring the discovery.</div>
+        <div class="closing-line mid">We build the DNA.</div>
+        <div class="closing-line faint">Everything else follows.</div>
+      </div>
+      <div class="closing-rule"></div>
+      <div class="closing-asks">
+        <div class="closing-ask">Invest in discovery — it is the input that governs everything</div>
+        <div class="closing-ask">Let the DNA do the work — from demo through delivery</div>
+        <div class="closing-ask">Together, we deliver what is uniquely Superhuman at every touchpoint</div>
+      </div>
+      <div class="closing-footer">
+        It is time to deliver bespoke engagements, at scale, that drive greater impact.
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="page-footer">
+    SUPERHUMAN SE &nbsp;·&nbsp; SALES ALIGNMENT &nbsp;·&nbsp; THE THROUGH LINE
+  </footer>
+
+</body>
+</html>
