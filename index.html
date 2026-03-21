@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -510,6 +511,49 @@
       color: var(--heart-subtle);
     }
 
+    /* ── NAV BAR ─────────────────────────────────────────────────────────── */
+    .site-nav {
+      background: var(--heart-deep);
+      border-bottom: 1px solid rgba(212, 199, 255, 0.12);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      padding: 0 32px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .site-nav a {
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,.5);
+      text-decoration: none;
+      padding: 11px 14px;
+      border-bottom: 2px solid transparent;
+      letter-spacing: .04em;
+      transition: color .15s, border-color .15s;
+      white-space: nowrap;
+    }
+    .site-nav a:hover {
+      color: var(--mysteria);
+      border-bottom-color: var(--mysteria);
+    }
+    .site-nav .nav-highlight {
+      color: var(--mysteria-tone);
+    }
+    .site-nav .nav-highlight:hover {
+      color: var(--mysteria);
+    }
+    .site-nav .nav-divider {
+      width: 1px;
+      height: 14px;
+      background: rgba(255,255,255,.12);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+
     /* ── FOOTER ─────────────────────────────────────────────────────────── */
     .page-footer {
       text-align: center;
@@ -549,6 +593,15 @@
       The SE team is putting into practice what it means to reflect what is uniquely human.
     </p>
   </header>
+
+  <!-- NAV -->
+  <nav class="site-nav">
+    <a href="https://go-discovery-framework.vercel.app" target="_blank">Discovery Framework</a>
+    <div class="nav-divider"></div>
+    <a href="https://go-discovery-matrix.vercel.app" target="_blank">Agent Catalog</a>
+    <div class="nav-divider"></div>
+    <a class="nav-highlight" href="https://coda.io/d/_dfaegCzuw4t/GTM-Materials-Grid_sul4dh6XSKNZ" target="_blank">↗ All GTM Assets</a>
+  </nav>
 
   <main class="main">
 
@@ -700,6 +753,7 @@
 
   <footer class="page-footer">
     SUPERHUMAN SE &nbsp;·&nbsp; SALES ALIGNMENT &nbsp;·&nbsp; THE THROUGH LINE
+    &nbsp;·&nbsp; <a href="https://coda.io/d/_dfaegCzuw4t/GTM-Materials-Grid_sul4dh6XSKNZ" target="_blank" style="color: inherit; text-decoration: none; letter-spacing: inherit;">GTM MATERIALS GRID</a>
   </footer>
 
 </body>
